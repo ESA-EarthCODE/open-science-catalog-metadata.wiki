@@ -61,3 +61,34 @@ This User Guide is meant to provide explanation of the catalogue's functionaliti
 
 * [**Add multiple assets at once with GitHub** ](#_Toc152599524)
 
+## **Welcome to the Open Science Data Catalogue!**
+
+Open Science Catalog is a web-based application that can be accessed from any Internet browser, by navigating to the website: [https://opensciencedata.esa.int/](https://opensciencedata.esa.int/).
+
+Once inside, you should see the welcome page consisting of the content section, with a short introduction to the catalogue and its functionalities. Discover Projects and Products by browsing through 6 specific thematic research domains!
+
+From the landing page you can also check Search, Catalog, Metrics and API capabilities of the portal!
+
+![OSC-main-page](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/a97e40c1-0f69-4204-9aef-95030c5a8455)
+
+## **Glossary**
+
+Adhering by design to the "FAIR" (findable, accessible, interoperable, reproducible/reusable) principles, the Open Science Data Catalogue aims to support better knowledge discovery and innovation. It facilitates data and knowledge integration and reuse by the scientific community. With common dictionary and unified metadata across heterogeneous sources, products discovery is facilitated. Published Products are associated to Project and additional information is provided by tags. Themes and variables are used as tag to facilitate products discovery. Earth Observation Satellite Missions used to generate the product is provided by EO-Mission description in Product's metadata.
+
+**THEMES**: one of the Earth Science topics linked to the grand science challenges set in the ESA strategy.
+
+**PROJECT**: scientific research projects funded by ESA EO​
+
+**PRODUCT**: a geoscience product representing the measured or inferred/estimated values of one or more variables over a given time range and spatial area. Products can be distinguished by geographical and temporal extent, production methodology, validation, quality and EO Mission/sensor used to produce them.​
+
+**VARIABLES**: geoscience, climate and environmental variable. Variables are represented in the hierarchical set of Earth Science variables based on GCMD Keywords convention.
+
+**KEYWORDS**:  Keywords are used to facilitate products discovery. Based on hierarchical relationships adopted from NASA GCMD keywords database, keywords usually refer to broader term regarding the variable and are assigned to a given product.
+
+**EO MISSION**: Earth Observation Satellite Missions used to generate the product.
+
+![OSC-structure](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/8d4d4390-ec7c-40bb-9605-a02e7f33decb)
+
+
+# **User registration & login**
+
