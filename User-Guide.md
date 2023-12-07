@@ -61,6 +61,7 @@ This User Guide is meant to provide explanation of the catalogue's functionaliti
 
 * [**Add multiple assets at once with GitHub** ](#_Toc152599524)
 
+
 ## **Welcome to the Open Science Data Catalogue!**
 
 Open Science Catalog is a web-based application that can be accessed from any Internet browser, by navigating to the website: [https://opensciencedata.esa.int/](https://opensciencedata.esa.int/).
@@ -108,4 +109,28 @@ To create a new account in OSC catalog, click on _ **"Register"**_ option and pr
 
 Once registered, proceed to **Login** page and provide your credentials to sign into your account.
 
+## **Browsing through page content**
 
+The OSC frontend is the main user interface component that allows scientists and other parties to interact with the system and consume the contents. It allows users to search for scientific products, as well as to contribute to the contents of the catalogue by ingesting new products in the catalogue or submitting requests for updates of already existing content (to be developed in the future releases).
+
+The OSC Catalog page is based upon the Open Source application STAC Browser (STAC Browser, 2023) which allows users to discover the available contents of the metadata repository, kept as a static STAC Catalogue. It is a collection of inter-linked JSON files (Collections and Items) and supplementary metadata. Catalogue allows for discovery of following elements:
+
+- Themes
+- Variables
+- EO-Missions
+- Projects
+- Products
+- Processes
+
+Exploration begins from the landing page where user can select one of six themes that group products by the specific research domain:
+
+![themes](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/070f3e88-f2a4-4956-bfc7-00e2a660cbb2)
+
+Description of selected scientific domain is provided together with link to reference given description. 
+Each theme lists number of objects associated to that theme via osc:themes field in the STAC Catalogue or STAC Collection. Making products discoverable by specific domain name. 
+
+![cryosphere-theme](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/b1e33838-484d-45c2-bdc0-52c5785c7eef)
+
+From this page user can View the Item _(Theme)_ in open-access GitHub repository and suggest changes to the content.
+
+ 
