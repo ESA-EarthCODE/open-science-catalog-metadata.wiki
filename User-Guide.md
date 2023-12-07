@@ -210,7 +210,7 @@ If you are an **ESA Project PI, Data Owner or OSC Admin** you can contribute to 
 
 - Only users with an active GitHub account are allowed to contribute to the catalogue. In case of absence of GitHub account, please [create an account first.](https://github.com/join)
 
-## **System requirements**
+### **System requirements**
 
 - Ubuntu OS min version \> 20. Script tested on Ubuntu 22.04 and Ubuntu 20.04 version.
 - Minimum requirements: 2 GB RAM, 2 CPUs, 32 GB of disk space.
@@ -261,49 +261,35 @@ Please note that this workflow is applicable also to other elements of the catal
 Here the procedure of adding or updating metadata of single item using GitHub on Web browser is provided.
 
 1. Go to **open-science-catalog-metadata-staging** repository:
-
-```bash
 [https://github.com/EOEPCA/open-science-catalog-metadata-staging](https://github.com/EOEPCA/open-science-catalog-metadata-staging)
-```
 
-
+![osc-metadata-github](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/b852819b-5ed5-4a51-bc09-cf4cfdf05ff9)
 
 1. Go to **/products/** folder to extend the list of products:
+![products-github](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/1b4cd860-c7ed-431b-8b9d-128bbf051e0e)
 
-![](RackMultipart20231207-1-40ftrn_html_2483bc592fc63fe5.png)
 
-1. Open any folder with the short product name and check the metadata file stored in _collection.json_ format.
-2. Click on Editing mode and open JSON file with github.dev to make changes or to copy the content of JSON file in web-based editor.
+2. Open any folder with the short product name and check the metadata file stored in _collection.json_ format.
+3. Click on Editing mode and open JSON file with github.dev to make changes or to copy the content of JSON file in web-based editor.
+   In GutHub web-based text editor (github.dev), select "Source controller" and "Create a new branch"
 
-![](RackMultipart20231207-1-40ftrn_html_4f13b5061e37df5c.png) ![Shape5](RackMultipart20231207-1-40ftrn_html_fea94239e74e5564.gif) ![Shape4](RackMultipart20231207-1-40ftrn_html_7ac814e90c320ced.gif) ![](RackMultipart20231207-1-40ftrn_html_3c1efd9e9915529d.png)
+4. Switch to new Branch:
 
-1. ![](RackMultipart20231207-1-40ftrn_html_20658c7c8e64865b.png)In GutHub web-based text editor (github.dev), select "Source controller" and "Create a new branch"
-
-![](RackMultipart20231207-1-40ftrn_html_b1afa7a701163c86.png)
-
-1. Switch to new Branch:
-
-1. G ![](RackMultipart20231207-1-40ftrn_html_5df4642caaf824d7.png) o to **Explorer** and Add a new folder where you can store the collection.json with metadata of your Product.
+5. Go to **Explorer** and Add a new folder where you can store the collection.json with metadata of your Product.
 
 Name your folder with a unique name (id) that you give to your product!
 
-1. Create collection.json file and add all metadata needed for the product. The simplest way to create a new collection.json is to CTRL+A and CTRL+C of existing collection.json (even from different project and CTRL+V to a new empty collection.json created.
+6. Create collection.json file and add all metadata needed for the product. The simplest way to create a new collection.json is to CTRL+A and CTRL+C of existing collection.json (even from different project and CTRL+V to a new empty collection.json created.
 
-![](RackMultipart20231207-1-40ftrn_html_fecc58430289e89c.png)
+7. You can see the file being modified with the capital letter M.
 
-1. You can see the file being modified with the capital letter M.
+8. Commit and Push changes from Source Control Panel. Write a purpose or a subject of changes made in the "Message" field.
 
-![](RackMultipart20231207-1-40ftrn_html_fd4df0761deb7b6e.png)
+9. Create Pull Request to request changes in the repository!
 
-1. ![](RackMultipart20231207-1-40ftrn_html_587075d6bf778bdf.png)Commit and Push changes from Source Control Panel. Write a purpose or a subject of changes made in the "Message" field.
+10. Once created the Pull Request will be accepted or rejected by open-science-catalog-metadata administrator.
 
-1. Create Pull Request to request changes in the repository!
-
-![](RackMultipart20231207-1-40ftrn_html_d70adca30d144499.png)
-
-1. Once created the Pull Request will be accepted or rejected by open-science-catalog-metadata administrator.
-
-## **Ingest metadata of assets with STAC Catalog**
+### **Ingest metadata of assets with STAC Catalog**
 
 As mentioned in the previous sub-chapter metadata repository is stored in the GitHub repository. For ingestion of data that are stored in structural catalog, user should convert this file structure to ingest to STAC catalog. Then created STAC collection can be directly imported to GitHub and merged to existing Open Science Data Catalogue repository.
 
@@ -321,15 +307,15 @@ The description on how to import STAC catalogue which is preferred method of an 
 
 1. **Find the description of the dataset in Open Science Data Catalogue frontend**.
 
-1. If the product (dataset) does not exist in the catalog yet, add it to the catalog first! (see subchapter above).
+If the product (dataset) does not exist in the catalog yet, add it to the catalog first! (see subchapter above).
 
-1. **Prepare an upload dataset (assets / granules)**
+2. **Prepare an upload dataset (assets / granules)**
 
 This step is a **prerequisite that must be met for any data collection to make it publicly available and allow end user to discover and use the data.** This can be done in two modes:
 
-1) uploading data to s3 bucket administrated by OSC developers,
+a) uploading data to s3 bucket administrated by OSC developers,
 
-2) **provide link to capable HTTP where files** are already available to download or / and preview.
+b) **provide link to capable HTTP where files** are already available to download or / and preview.
 
 In this case assets are stored in open-access repository:
 
@@ -337,9 +323,11 @@ In this case assets are stored in open-access repository:
 
 **Therefore, no preliminary steps are required related to data relocation from this source repository.**
 
-The preparation of the dataset must consist first of assessing the exact full path to original repository for each granule. In this case the list of products is loaded and save in standard text file.:
+The preparation of the dataset must consist first of assessing the exact full path to original repository for each granule. In this case the list of products is loaded and save in standard text file:
 
-curl -s "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" \> zenodo\_page.html grep -o '\<a class="filename" [^\>]\*href="[^"]\*"[^\>]\*\>' zenodo\_page.html | awk -F 'href="' '{print $2}' | awk -F '"' '{print $1}' \> **tiff\_links.txt**
+```bash
+curl -s "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" \> zenodo\_page.html grep -o '\<a class="filename" [^\>]\*href="[^"]\*"[^\>]\*\>' zenodo\_page.html | awk -F 'href="' '{print $2}' | awk -F '"' '{print $1}' \> tiff\_links.txt
+```
 
 \* In case of a long list of files to be converted at once it is advised to split the list of links for each granule into smaller list. It has been confirmed that up to 10 files can be written to JSON format at once using the tool proposed.
 
@@ -354,7 +342,9 @@ curl -s "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" \> zenodo\_page.html gr
 
 In this scenario a 2D raster datasets are used and the STAC catalog is created with open-source _tool 'stac create-item'_ (i). In case of multiple items to be converted at once, a for loop is created to create stac item .json file for each granule by accessing separate item in a loop:
 
+```bash
 for line in $(cat tiff\_links.txt); do filename=$(basename "$line"); filename="${filename%%.tif?download=1}"; item\_json="item\_files/item\_$line\_number.json"; stac create-item "$line" | tee -a "$item\_json"; ((line\_number++)); done \< "tiff\_links.txt"
+```
 
 \*\* Note: once files are created, you can access the metadata by opening and reading single item.json file with cat item.json
 
@@ -374,9 +364,7 @@ To create appropriately _catalog.json_ file that lists **all related items** to 
 - Item entries will be updated automatically once you add the assets.
 - Update the default description and title of the catalog
 
-The final catalog.json should looks like this:
-
-![](RackMultipart20231207-1-40ftrn_html_2f120e3606b1eff0.png)
+The final catalog.json should looks like this:[insert image here]
 
 NOTE: While working on Linux based environment you can make changes with vi catalog.json in terminal.
 
@@ -387,32 +375,28 @@ for item\_file in item\_\*.json; do stac add "$item\_file" catalog.json
 - **Export the catalog structure** _ **`stac copy`** _
 
 **Before performing this step, remember to**  **change the directory**  **from the input data collection to output repository which will be copied to s3 bucket!**
-
+```bash
 stac copy catalog.json item\_10files/out\_json/ -l[https://s3.waw2-1.cloudferro.com/swift/v1/AUTH\_3f7e5dd853f54cebb046a29a69f1bba6/Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/catalog.json](https://s3.waw2-1.cloudferro.com/swift/v1/AUTH_3f7e5dd853f54cebb046a29a69f1bba6/Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/catalog.json)
-
+```
 NOTE: Check first the location of your product within the Open Science Data Catalog repository!
 
 1. **Upload STAC Catalog to S3 or another HTTP service**
 
 With this simple command all JSON files (single granules) are moved to dedicated OSC s3 bucket metadata repository:
 
-s3cmd sync item\_10files/out\_json/ s3://Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/
+```s3cmd sync item\_10files/out\_json/ s3://Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/```
 
 1. **Add reference to Product's metadata and give access to created STAC Catalog**
 
 In OSC Catalogue find target product which needs to be updated with the STAC Item's collection. To perform this step '_href'_ link must be updated, by inserting the list to catalog.json file stored in s3 repository to Product's collection.json file. As shown below:
-
+```bash
 {
-
 "rel": "child",
-
 "href": "https://s3.waw2-1.cloudferro.com/swift/v1/AUTH\_3f7e5dd853f54cebb046a29a69f1bba6/Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/catalog.json",
-
 "type": "application/json",
-
 "title": "Items"
-
 }
+```
 
 **NOTE:** You can make changes using GitHub Desktop or within web-based editor as shown in the section before.
 
@@ -460,7 +444,9 @@ s3cmd sync SeasFireCube\_v3.zarr s3://OSCAssets/seasfire/seasfire-cube/SeasFireC
 
 In this scenario a 3D datacube is used and the STAC catalog is created with open-source _tool 'stac datacube create-item'_. This command uses _'stactools'_ extension package which allows to create or extend STAC Items dealing with multi-dimensional data formats and to extract datacube related metadata from these assets. Full documentation and the latest release of the package can be found under the link here: [https://pypi.org/project/stactools-datacube/](https://pypi.org/project/stactools-datacube/). Once dataset is placed in designated location, it is possible to create JSON file with the following command:
 
-**stac datacube create-item** s3://OSCAssets/seasfire/seasfire-cube/SeasFireCube\_v3.zarr/ item.json '--use-driver ZARR
+```bash
+stac datacube create-item s3://OSCAssets/seasfire/seasfire-cube/SeasFireCube\_v3.zarr/ item.json '--use-driver ZARR
+```
 
 \*\* Note: once files are created, you can access the metadata by opening and reading single item.json file with cat item.json
 
@@ -489,24 +475,20 @@ For this, GitHub CLI or `gh` should be used. GitHub CLI is a command-line interf
 To correctly install `gh` tool, follow these instructions. Please note that instructions provided here refer to Linux Ubuntu OS, and have not been tested on any other software:
 
       1. **Install System dependencies:**
-
+```bash
 sudo apt update
-
 sudo apt install -y git python3 python3-pip gdal-bin tree jq parallel curl
+```
 
       1. **Install 'gh' tool. In case you encounter any issues please follow instructions from here:** [https://github.com/cli/cli/blob/trunk/docs/install\_linux.md#debian-ubuntu-linux-raspberry-pi-os-apt](https://github.com/cli/cli/blob/trunk/docs/install_linux.md#debian-ubuntu-linux-raspberry-pi-os-apt)
-
+```bash
 type -p curl \>/dev/null || (sudo apt update && sudo apt install curl -y)
-
 curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
-
 && sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
-
 && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list \> /dev/null \
-
 && sudo apt update \
-
 && sudo apt install gh -y​
+```
 
       1. **Install Python dependencies**
 
@@ -523,38 +505,25 @@ pip install -U stactools stactools-datacube
 
 # clone the git repository:
 
+```bash
 gh repo clone \<insert-user-here\>/open-science-catalog-metadata.git
-
 # enter repository
-
 cd open-science-catalog-metadata
-
 # create a new branch to work on
-
 git checkout -b \<branch-name\>
-
 cd ..
-
 # merge the output catalog to the metadata repository
-
 stac merge --as-child \
-
 \<folder-with-JSON-files/catalog.json \
-
 # go to the repo again and commit all new/changed files
-
 cd open-science-catalog-metadata
-
 git add \<project-name\>/\<product-name\>
-
 git commit -m"Adding woc-l4-se-erastar-h\_v2.0"
-
 git push --set-upstream origin \<branch-name\>
-
 gh pr create -f
-
+```
       1. **Check the status of Pull Requests in GitHub:**
 
 [https://github.com/EOEPCA/open-science-catalog-metadata/actions](https://github.com/EOEPCA/open-science-catalog-metadata/actions)
 
-1. **Changes to the Catalogue content will be reviewed and accepted or rejected by the OSC Administrator.**
+**Changes to the Catalogue content will be reviewed and accepted or rejected by the OSC Administrator.**
