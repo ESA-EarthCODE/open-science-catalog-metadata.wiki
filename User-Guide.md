@@ -133,4 +133,23 @@ Each theme lists number of objects associated to that theme via osc:themes field
 
 From this page user can View the Item _(Theme)_ in open-access GitHub repository and suggest changes to the content.
 
+Or proceed with Product’s further exploration display the full description and metadata of given product and access data. 
+![product-page-1](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/2c89b757-2da8-41ef-9422-0456d583c97c)
+
+## **Discovering Catalog content**
+
+The contents of the Open Science Data Catalogue metadata repository are kept as a static STAC Catalogue, a collection of inter-linked JSON files (Items and Collection) with supplementary metadata. The Catalogue host following elements (described in Glossary):
+
+- Themes
+- Variables
+- EO-Missions
+- Projects
+- Products
+- Processes
+
+Each element lists number of objects of selected type, which are in turn represented as a STAC Catalogue or STAC Collection. These objects use the OSC STAC extension to reference elements of other groups they are associated with. e.g a Product has an "osc:variables" field, that lists the measurement variables this product is comprised of. More information on how the items are linked in **Contribution** section).
+
+![STACBrowser-OSC](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/257daa0c-a567-4ed2-a8bc-3fb594079b2c)
+
+
  
