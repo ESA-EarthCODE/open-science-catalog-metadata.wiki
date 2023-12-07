@@ -169,10 +169,10 @@ The Browser lists all products gathered in the Open Science Data Catalogue, with
 Clicking the product will provide the main information about each item ingested to the catalog. An example page of the selected product published in Open Science Data Catalogue is provided here: 
 ![product-page-2](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/4753f91b-b646-4255-a948-d2cce0b9adf0)
 
-
 In the Product page: general description, metadata, access to the resource (URL link), website – URL to documentation of the product and product extent are provided.
 
-![metadata-product](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/1e8c597d-031f-4763-8a11-382f8b587c22)Full metadata description of the selected product is provided here. Here the contents of the metadata description from .json file are displayed, and related STAC objects are linked to corresponding files i.e. Project, EO Mission, Variable, Theme etc.
+Full metadata description of the selected product is provided here. Here the contents of the metadata description from .json file are displayed, and related STAC objects are linked to corresponding files i.e. Project, EO Mission, Variable, Theme etc.
+![metadata-product](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/1e8c597d-031f-4763-8a11-382f8b587c22)
 
 Source metadata is used to provide Access to **external** (source) data repository – from data provider or project PI and Documentation, which gives a link to description of the dataset, scientific publications etc.
 
@@ -193,3 +193,366 @@ Here additionally an example of Project page is displayed. Catalogs on the right
 ![project-page](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/ae9b723b-383a-434b-941a-9b700eaceace)
 
 Additionally in Project metadata, link to EO4Society page and dedicated project page built by consortium members is provided, as well as list of consortium members and technical officer assigned to the project at ESA.
+
+## **Contribution**
+
+Catalogue's functionalities described in the previous sections are granted to any user (registered/and non-registered users). Catalogue exploration and content discovery and access to the products is fully open and transparent. In this section we will describe how to make new data accessible through the catalogue and make them available for broad scientific community.
+
+### **Who can contribute?**
+
+If you are an **ESA Project PI, Data Owner or OSC Admin** you can contribute to the content of the Open Science Data Catalogue in following ways:
+
+- Data ingestion
+- Updating content (description of products/projects etc.)
+- Request removal of existing Item
+
+**Other user requirements include:**
+
+- Only users with an active GitHub account are allowed to contribute to the catalogue. In case of absence of GitHub account, please [create an account first.](https://github.com/join)
+
+## **System requirements**
+
+- Ubuntu OS min version \> 20. Script tested on Ubuntu 22.04 and Ubuntu 20.04 version.
+- Minimum requirements: 2 GB RAM, 2 CPUs, 32 GB of disk space.
+- User with full sudo privileges to run all Linux commands and install packages as root.
+- **Selection of packages to be installed in order to run bash script:** python 3 **,** gdal **,** tree, jq, parallel **,** curl, stactools.
+- Python 3.8 or greater
+- Following dependencies are necessary to make correct conversion of products to be published: `stactools` - to manage STAC catalogs
+`stactools-datacube` - to enrich STAC items with datacube metadata
+Please find full documentation and installation instructions here: [https://stactools.readthedocs.io/en/stable/index.html](https://stactools.readthedocs.io/en/stable/index.html)
+
+### **How to ingest new data into catalog?**
+
+Data ingestion to the catalog can be performed in different ways, depending on **where the products are originally stored** , but also depending on **the number of products to be ingested** therefore size.
+
+All themes, variables, project and products are hosted as a metadata repository placed on the GitHub platform: Git and [GitHub API](https://docs.github.com/en/rest). Each update to metadata is handled via [Pull Request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests). This pull request allows for reviewers to see the changes to be applied in advance and to provide reviews as comments. If appropriate, the changes can be merged with the main branch of the repository. When a Pull Request is merged, the continuous integration pipeline is run, which triggers the building of a STAC catalog representing the Open Science Catalog on the Static Catalog component.
+
+The design document describes the architecture of Open Science Catalog and its design: [URL here]()
+
+At the moment Open Science Data Catalogue supports ingestion of new products via **GitHub only**. This allows data providers/ projects PI to apply **multiple changes or adding several new products at once**.
+
+In this section the contribution procedure is described in an example of Product. Please note that in the same way new Variables, Projects and Themes and EO Missions can be added. We will be using three Use Case scenarios to better describe the procedure of product ingestion to the catalogue:
+
+1. Adding metadata of a single product (item) to the catalogue manually.
+2. Ingesting metadata of assets with STAC Catalog:
+  1. Adding multiple or single product(s) stored in external server (open-access storage)
+  2. Adding multiple or single product(s) stored locally
+
+### **Which information is needed before I start importing new data?**
+
+Before making any changes to the catalog's content please make sure you have already prepared following information about your product:
+
+- Product should be related to a result of ESA-funded project. Check if the Project's page already existing within the ESA Open Science Data Catalogue: [https://opensciencedata.esa.int/](https://opensciencedata.esa.int/). If not **create a Project page first.**
+- **Complete metadata available** (to correctly describe the Product)
+- Product should be stored in an external database that is approved and **stable data repository** (. CEDA Data Archive: [https://catalogue.ceda.ac.uk/](https://catalogue.ceda.ac.uk/); Zenodo repository: [https://zenodo.org/](https://zenodo.org/) etc.)
+- If the product you would like to ingest is stored elsewhere, see other data ingestion scenarios described in the section xyz.
+- Data provided in formats acceptable by GDAL and rasterio library.
+
+Please refer to the graphic below to check which metadata are required for your product **before starting Product upload.**
+
+![metadata-stac](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/71b8e8a7-9a86-491b-ae54-1fb4de9ccf32)
+
+
+### **Add metadata of a single product (item) to the catalogue**
+
+Manual ingestion of single item into catalogue is rather simple and straightforward when you have all metadata prepared correctly and when you follow these few steps on how to add new product (collection.json) to a publicly open repository of Open Science Data Catalogue.
+
+Please note that this workflow is applicable also to other elements of the catalogue such as Projects, Themes, Variables, EO Missions.
+Here the procedure of adding or updating metadata of single item using GitHub on Web browser is provided.
+
+1. Go to **open-science-catalog-metadata-staging** repository:
+
+```[https://github.com/EOEPCA/open-science-catalog-metadata-staging](https://github.com/EOEPCA/open-science-catalog-metadata-staging)```
+
+
+
+1. Go to **/products/** folder to extend the list of products:
+
+![](RackMultipart20231207-1-40ftrn_html_2483bc592fc63fe5.png)
+
+1. Open any folder with the short product name and check the metadata file stored in _collection.json_ format.
+2. Click on Editing mode and open JSON file with github.dev to make changes or to copy the content of JSON file in web-based editor.
+
+![](RackMultipart20231207-1-40ftrn_html_4f13b5061e37df5c.png) ![Shape5](RackMultipart20231207-1-40ftrn_html_fea94239e74e5564.gif) ![Shape4](RackMultipart20231207-1-40ftrn_html_7ac814e90c320ced.gif) ![](RackMultipart20231207-1-40ftrn_html_3c1efd9e9915529d.png)
+
+1. ![](RackMultipart20231207-1-40ftrn_html_20658c7c8e64865b.png)In GutHub web-based text editor (github.dev), select "Source controller" and "Create a new branch"
+
+![](RackMultipart20231207-1-40ftrn_html_b1afa7a701163c86.png)
+
+1. Switch to new Branch:
+
+1. G ![](RackMultipart20231207-1-40ftrn_html_5df4642caaf824d7.png) o to **Explorer** and Add a new folder where you can store the collection.json with metadata of your Product.
+
+Name your folder with a unique name (id) that you give to your product!
+
+1. Create collection.json file and add all metadata needed for the product. The simplest way to create a new collection.json is to CTRL+A and CTRL+C of existing collection.json (even from different project and CTRL+V to a new empty collection.json created.
+
+![](RackMultipart20231207-1-40ftrn_html_fecc58430289e89c.png)
+
+1. You can see the file being modified with the capital letter M.
+
+![](RackMultipart20231207-1-40ftrn_html_fd4df0761deb7b6e.png)
+
+1. ![](RackMultipart20231207-1-40ftrn_html_587075d6bf778bdf.png)Commit and Push changes from Source Control Panel. Write a purpose or a subject of changes made in the "Message" field.
+
+1. Create Pull Request to request changes in the repository!
+
+![](RackMultipart20231207-1-40ftrn_html_d70adca30d144499.png)
+
+1. Once created the Pull Request will be accepted or rejected by open-science-catalog-metadata administrator.
+
+## **Ingest metadata of assets with STAC Catalog**
+
+As mentioned in the previous sub-chapter metadata repository is stored in the GitHub repository. For ingestion of data that are stored in structural catalog, user should convert this file structure to ingest to STAC catalog. Then created STAC collection can be directly imported to GitHub and merged to existing Open Science Data Catalogue repository.
+
+To convert the file structure to STAC collection, please refer to [stactools documentation](https://stactools.readthedocs.io/en/stable/index.html), which describes best practices on creation of such collection.
+
+Data owners interested in ingestion of multiple products to the catalog are asked to convert their dataset directly into STAC items collection. This especially refers to large datasets (e.g. multitemporal .nc files containing monthly products for a time period of 20 years). Is such case data owners or principal investigators of the project will be provided with script which facilitates that process of ingestions if such products, allowing their conversion to .json STAC items collection.
+
+### **Adding multiple or single product(s) stored in external server (open-access storage) with STAC Catalogue**
+
+In the previous section the steps applied described a process to ingest metadata and the access to products stored in external server which may provide open data access to anyone or to registered users in some cases.
+
+In this scenario complete instructions are provided for how to import larger datasets when multiple changes to the files stored in open science data catalog in GitHub repository are required. With our current system, it is impossible for the user to keep track 10+ open pull requests, so when user requires multiple changes at once, Git with a code editor is recommended.
+
+The description on how to import STAC catalogue which is preferred method of an ingestion of asset metadata is described in details. This will allow end users to access metadata of individual granules (stored originally in the cloud-native external server) and download them to local storage separately without the need of bulk downloading of all files at once. The workflow includes:
+
+1. **Find the description of the dataset in Open Science Data Catalogue frontend**.
+
+1. If the product (dataset) does not exist in the catalog yet, add it to the catalog first! (see subchapter above).
+
+1. **Prepare an upload dataset (assets / granules)**
+
+This step is a **prerequisite that must be met for any data collection to make it publicly available and allow end user to discover and use the data.** This can be done in two modes:
+
+1) uploading data to s3 bucket administrated by OSC developers,
+
+2) **provide link to capable HTTP where files** are already available to download or / and preview.
+
+In this case assets are stored in open-access repository:
+
+[https://zenodo.org/record/7568049#.ZDbG4nbP1aQ](https://zenodo.org/record/7568049#.ZDbG4nbP1aQ).
+
+**Therefore, no preliminary steps are required related to data relocation from this source repository.**
+
+The preparation of the dataset must consist first of assessing the exact full path to original repository for each granule. In this case the list of products is loaded and save in standard text file.:
+
+curl -s "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" \> zenodo\_page.html grep -o '\<a class="filename" [^\>]\*href="[^"]\*"[^\>]\*\>' zenodo\_page.html | awk -F 'href="' '{print $2}' | awk -F '"' '{print $1}' \> **tiff\_links.txt**
+
+\* In case of a long list of files to be converted at once it is advised to split the list of links for each granule into smaller list. It has been confirmed that up to 10 files can be written to JSON format at once using the tool proposed.
+
+1. **Create STAC Catalog for the dataset**
+
+  1. Create a structure of _catalog.json_ (could only be 1, but depending on the dataset size and structure it can be more)
+  2. Create STAC Items data items (granules). Either:
+    1. **for 2D raster datasets:** _ **`stac create-item`** _
+    2. for netcdfs/ZARRs _`stac datacube create`_
+    3. other tools?
+    4. or manually\*\*\*
+
+In this scenario a 2D raster datasets are used and the STAC catalog is created with open-source _tool 'stac create-item'_ (i). In case of multiple items to be converted at once, a for loop is created to create stac item .json file for each granule by accessing separate item in a loop:
+
+for line in $(cat tiff\_links.txt); do filename=$(basename "$line"); filename="${filename%%.tif?download=1}"; item\_json="item\_files/item\_$line\_number.json"; stac create-item "$line" | tee -a "$item\_json"; ((line\_number++)); done \< "tiff\_links.txt"
+
+\*\* Note: once files are created, you can access the metadata by opening and reading single item.json file with cat item.json
+
+\*\*\* Future updates in the guide are foreseen and guidance specific to most commonly used data formats will be provided. To manually create JSON file, please refer to general file structure provided in the STAC documentation: [https://github.com/radiantearth/stac-spec/blob/master/examples/core-item.json](https://github.com/radiantearth/stac-spec/blob/master/examples/core-item.json).
+
+  1. **Add STAC Items into Catalog structure**
+
+To create appropriately _catalog.json_ file that lists **all related items** to specific collection and gathers them in the catalog, it is necessary to follow strict _catalog.json_ file formatting as suggested in:
+
+[**https://github.com/radiantearth/stac-spec/blob/master/examples/catalog.json**](https://github.com/radiantearth/stac-spec/blob/master/examples/catalog.json)
+
+**Please download the template on how this catalog.json should looks like and**  **upload it into the directory where the item files are stored.**
+
+- **Make necessary correction to imported catalog.json example file:**
+
+- the only changes which are required is to **remove "child" and "item" entries** from the catalog.json.
+- Item entries will be updated automatically once you add the assets.
+- Update the default description and title of the catalog
+
+The final catalog.json should looks like this:
+
+![](RackMultipart20231207-1-40ftrn_html_2f120e3606b1eff0.png)
+
+NOTE: While working on Linux based environment you can make changes with vi catalog.json in terminal.
+
+- **Add STAC Items to a common** _ **catalog.json** _ **by applying** _ **'stac add'** _ **command**
+
+for item\_file in item\_\*.json; do stac add "$item\_file" catalog.json
+
+- **Export the catalog structure** _ **`stac copy`** _
+
+**Before performing this step, remember to**  **change the directory**  **from the input data collection to output repository which will be copied to s3 bucket!**
+
+stac copy catalog.json item\_10files/out\_json/ -l[https://s3.waw2-1.cloudferro.com/swift/v1/AUTH\_3f7e5dd853f54cebb046a29a69f1bba6/Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/catalog.json](https://s3.waw2-1.cloudferro.com/swift/v1/AUTH_3f7e5dd853f54cebb046a29a69f1bba6/Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/catalog.json)
+
+NOTE: Check first the location of your product within the Open Science Data Catalog repository!
+
+1. **Upload STAC Catalog to S3 or another HTTP service**
+
+With this simple command all JSON files (single granules) are moved to dedicated OSC s3 bucket metadata repository:
+
+s3cmd sync item\_10files/out\_json/ s3://Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/
+
+1. **Add reference to Product's metadata and give access to created STAC Catalog**
+
+In OSC Catalogue find target product which needs to be updated with the STAC Item's collection. To perform this step '_href'_ link must be updated, by inserting the list to catalog.json file stored in s3 repository to Product's collection.json file. As shown below:
+
+{
+
+"rel": "child",
+
+"href": "https://s3.waw2-1.cloudferro.com/swift/v1/AUTH\_3f7e5dd853f54cebb046a29a69f1bba6/Catalogs/4DGreenland/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/catalog.json",
+
+"type": "application/json",
+
+"title": "Items"
+
+}
+
+**NOTE:** You can make changes using GitHub Desktop or within web-based editor as shown in the section before.
+
+1. **Commit changes and create Pull Request**
+
+Changes in Product description will be reviewed by OSC administrator and accepted or rejected by administrator.
+
+1. **Preview uploaded STAC granules collection in the Open Science Data Catalogue frontend:**
+
+[**https://opensciencedata.esa.int/products/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/collection**](https://opensciencedata.esa.int/products/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/collection)
+
+### **Adding multiple or single product(s) originally stored in local repository with STAC Catalogue**
+
+In this scenario large open-source datacube was investigated and made available to be used by open public. Steps presented in this scenario will allow to first change the location of the dataset to make them accessible to all users and create STAC Catalog filled with metadata from datacube. This will allow end users to access metadata of datacube which is accessible, downloadable and can be visualized or further processed in other locations (e.g. Jupyter Notebooks).
+
+1. **Prepare an upload data (assets / granules)**
+
+This step is a prerequisite that must be met for any data collection to make it publicly available and allow end user to discover and use the data.
+
+This can be done in two modes:
+
+**1) uploading data to s3 bucket administrated by OSC developers,**
+
+2) provide link to capable HTTP where files are already available to download or / and preview.
+
+ In this case the first mode will be used. Datacube is stored in .zip archive making it impossible to be directly accessed and explored. Therefore, a preliminary step required related to data relocation from source repository: [**https://zenodo.org/record/8055879**](https://zenodo.org/record/8055879)to a dedicated folder in OSCAssets repository in Open Science Data Catalogue S3 storage.
+
+**File relocation requires configured access to dedicated S3 bucket which in this case is granted only to authorized contributors.**
+
+Once configured, downloaded product should be extracted and relocated into designated storage, where it will become accessible for anyone.
+
+s3cmd sync SeasFireCube\_v3.zarr s3://OSCAssets/seasfire/seasfire-cube/SeasFireCube\_v3.zarr
+
+1. **Create a STAC Catalog for the data**
+
+1. Create a structure of catalog.json (could only be 1 if not more is necessary)
+2. Create STAC Items data items (granules). Either:
+
+    1. for 2D raster datasets_: `stac create-item`_
+    2. **for netcdfs/ZARRs** _ **`stac datacube create-item`** _
+    3. other tools?
+    4. or manually
+
+\*\* Future updates in the guide are foreseen and guidance specific to most commonly used data formats will be provided. To manually create catalog.json please refer to basic file structure provided in the STAC documentation.
+
+In this scenario a 3D datacube is used and the STAC catalog is created with open-source _tool 'stac datacube create-item'_. This command uses _'stactools'_ extension package which allows to create or extend STAC Items dealing with multi-dimensional data formats and to extract datacube related metadata from these assets. Full documentation and the latest release of the package can be found under the link here: [https://pypi.org/project/stactools-datacube/](https://pypi.org/project/stactools-datacube/). Once dataset is placed in designated location, it is possible to create JSON file with the following command:
+
+**stac datacube create-item** s3://OSCAssets/seasfire/seasfire-cube/SeasFireCube\_v3.zarr/ item.json '--use-driver ZARR
+
+\*\* Note: once files are created, you can access the metadata by opening and reading single item.json file with cat item.json
+
+Next steps taken to enable product to be discoverable within STAC Catalog are the same as in previous use case (see point 2c - 5) and follow the steps described in this previous section.
+
+**\*\* Remember to change the folder name and product folder in s3 bucket to relate to adequate product in OSC**
+
+1. **Commit changes and create Pull Request Preview uploaded STAC Item catalog:**
+
+Changes in Product description will be reviewed by OSC administrator and accepted or rejected by administrator.
+
+1. **Preview uploaded STAC granules collection in the Open Science Data Catalogue frontend:**
+
+[https://opensciencedata.esa.int/products/seasfire-cube/collection](https://opensciencedata.esa.int/products/seasfire-cube/collection)
+
+1. **Data can be visualized using Jupyter Notebook and dedicated 'xarray' Python package to further work with the datacube on-the-cloud and visualize variables.**
+
+Full metadata contained in the .zarr file can also be read directly from the browser under: [https://s3.waw2-1.cloudferro.com/swift/v1/AUTH\_3f7e5dd853f54cebb046a29a69f1bba6/OSCAssets/seasfire/seasfire-cube/SeasFireCube\_v3.zarr/.zmetadata](https://s3.waw2-1.cloudferro.com/swift/v1/AUTH_3f7e5dd853f54cebb046a29a69f1bba6/OSCAssets/seasfire/seasfire-cube/SeasFireCube_v3.zarr/.zmetadata)
+
+### **Add multiple assets at once with GitHub**
+
+Once created the JSON files describing each single asset of larger products collection can be imported to Open Science Data Catalogue repository of metadata at once using GitHub.
+
+For this, GitHub CLI or `gh` should be used. GitHub CLI is a command-line interface to GitHub for use in terminal or scripts. It facilitates the process of making changes in open access github repository as the one at open-science-data-catalog-metadata and allows to ingest several files at once. To work with this command-line tool. Please check the installation steps first: [https://github.com/cli/cli/blob/trunk/docs/install\_linux.md#debian-ubuntu-linux-raspberry-pi-os-apt](https://github.com/cli/cli/blob/trunk/docs/install_linux.md#debian-ubuntu-linux-raspberry-pi-os-apt)
+
+To correctly install `gh` tool, follow these instructions. Please note that instructions provided here refer to Linux Ubuntu OS, and have not been tested on any other software:
+
+      1. **Install System dependencies:**
+
+sudo apt update
+
+sudo apt install -y git python3 python3-pip gdal-bin tree jq parallel curl
+
+      1. **Install 'gh' tool. In case you encounter any issues please follow instructions from here:** [https://github.com/cli/cli/blob/trunk/docs/install\_linux.md#debian-ubuntu-linux-raspberry-pi-os-apt](https://github.com/cli/cli/blob/trunk/docs/install_linux.md#debian-ubuntu-linux-raspberry-pi-os-apt)
+
+type -p curl \>/dev/null || (sudo apt update && sudo apt install curl -y)
+
+curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
+
+&& sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
+
+&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list \> /dev/null \
+
+&& sudo apt update \
+
+&& sudo apt install gh -y​
+
+      1. **Install Python dependencies**
+
+Following dependencies are necessary to make correct conversion of products to be published:
+
+- `stactools` - to manage STAC catalogs
+- `stactools-datacube` - to enrich STAC items with datacube metadata
+
+To install following packages copy and paste following in your terminal:
+
+pip install -U stactools stactools-datacube
+
+      1. **Ingest products to GitHub metadata repository using GitHub CLI**
+
+# clone the git repository:
+
+gh repo clone \<insert-user-here\>/open-science-catalog-metadata.git
+
+# enter repository
+
+cd open-science-catalog-metadata
+
+# create a new branch to work on
+
+git checkout -b \<branch-name\>
+
+cd ..
+
+# merge the output catalog to the metadata repository
+
+stac merge --as-child \
+
+\<folder-with-JSON-files/catalog.json \
+
+# go to the repo again and commit all new/changed files
+
+cd open-science-catalog-metadata
+
+git add \<project-name\>/\<product-name\>
+
+git commit -m"Adding woc-l4-se-erastar-h\_v2.0"
+
+git push --set-upstream origin \<branch-name\>
+
+gh pr create -f
+
+      1. **Check the status of Pull Requests in GitHub:**
+
+[https://github.com/EOEPCA/open-science-catalog-metadata/actions](https://github.com/EOEPCA/open-science-catalog-metadata/actions)
+
+1. **Changes to the Catalogue content will be reviewed and accepted or rejected by the OSC Administrator.**
