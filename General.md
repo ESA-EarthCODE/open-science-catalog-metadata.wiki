@@ -1,1 +1,0 @@
-# About Open Science Data Catalogue
