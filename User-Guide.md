@@ -262,7 +262,9 @@ Here the procedure of adding or updating metadata of single item using GitHub on
 
 1. Go to **open-science-catalog-metadata-staging** repository:
 
-```[https://github.com/EOEPCA/open-science-catalog-metadata-staging](https://github.com/EOEPCA/open-science-catalog-metadata-staging)```
+```bash
+[https://github.com/EOEPCA/open-science-catalog-metadata-staging](https://github.com/EOEPCA/open-science-catalog-metadata-staging)
+```
 
 
 
