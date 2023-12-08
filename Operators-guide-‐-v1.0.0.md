@@ -153,11 +153,9 @@ To provide multiple Redirect Login URIs, one needs to select a Sector Identifier
 
 In order to change the OSCDataOwner attribute to an existing user, the operator needs to log in as an administrator in the Gluu administrator interface. Then the user to be edited needs to be found in the "Manage People" section of the interface.
 When the user to be edited has been selected, in the gluuCustomPerson tab, the OSCDataOwner attribute can be selected, which will be subsequently added to the user profile.
-In order to save the changes, the "Update" button has to be used. [insert images here]
+In order to save the changes, the "Update" button has to be used. 
 
-![](RackMultipart20231207-1-ak2zs0_html_5f4a4402eb65a658.png)
-
-![](RackMultipart20231207-1-ak2zs0_html_d8c881d4f1b4db86.png)
+![operators-guide1](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/76055531-242c-4315-99f6-b956beec3364)
 
 ### Upload a new set of customizations of the Login Service
 
