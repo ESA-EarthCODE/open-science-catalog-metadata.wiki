@@ -324,33 +324,41 @@ Here the procedure of adding or updating metadata of single item using GitHub on
 ![osc-metadata-github](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/b852819b-5ed5-4a51-bc09-cf4cfdf05ff9)
 
 2. Go to **/products/** folder to extend the list of products:
+
 ![products-github](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/1b4cd860-c7ed-431b-8b9d-128bbf051e0e)
 
 3. Open any folder with the short product name and check the metadata file stored in _collection.json_ format.
 
 4. Click on Editing mode and open JSON file with github.dev to make changes or to copy the content of JSON file in web-based editor.
+
 ![collection-json-github](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/b3c0ea6b-32e0-40ef-9ad9-3cab050d16c1)
 
 5. In GutHub web-based text editor (github.dev), select "Source controller" and "Create a new branch"
+
 ![branch-git](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/d69402d5-786b-4304-805e-cd6e47885da2)
 
 6. Switch to new Branch:
+
 ![switch-branch](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/9229d871-de81-4921-ba95-1aaaeb51db44)
 
-7. Go to **Explorer** and Add a new folder where you can store the collection.json with metadata of your Product.
+7. Go to **Explorer** and Add a new folder where you can store the collection.json with metadata of your Product. Name your folder with a unique name (id) that you give to your product!
 ![github-dev1](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/4ab60f05-5fbf-4d8a-aeb4-c523c2d3557b)
-Name your folder with a unique name (id) that you give to your product!
+
 
 8. Create collection.json file and add all metadata needed for the product. The simplest way to create a new collection.json is to CTRL+A and CTRL+C of existing collection.json (even from different project and CTRL+V to a new empty collection.json created.
+
 ![collection-json-inside](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/405aadda-8826-4c8e-a383-c03e7b96378f)
 
 9. You can see the file being modified with the capital letter M.
+
 ![github-dev-5](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/8492a338-c15d-4746-86d5-7a2429c3b6e5)
 
 10. Commit and Push changes from Source Control Panel. Write a purpose or a subject of changes made in the "Message" field.
+
 ![github-dev-6](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/c90f301d-da5e-4f18-b4fa-77ab0dc1f580)
 
 11. Create Pull Request to request changes in the repository!
+
 ![createPR](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/ff7ccbaa-75f1-4568-81ce-ed1a052e0ecd)
 
 12. Once created the Pull Request will be accepted or rejected by open-science-catalog-metadata administrator.
@@ -363,7 +371,7 @@ To convert the file structure to STAC collection, please refer to [stactools doc
 
 Data owners interested in ingestion of multiple products to the catalog are asked to convert their dataset directly into STAC items collection. This especially refers to large datasets (e.g. multitemporal .nc files containing monthly products for a time period of 20 years). Is such case data owners or principal investigators of the project will be provided with script which facilitates that process of ingestions if such products, allowing their conversion to .json STAC items collection.
 
-### **Adding multiple or single product(s) stored in external server (open-access storage) with STAC Catalogue**
+#### **Add multiple or single product(s) stored in external server (open-access storage) with STAC Catalogue**
 
 In the previous section the steps applied described a process to ingest metadata and the access to products stored in external server which may provide open data access to anyone or to registered users in some cases.
 
@@ -465,7 +473,7 @@ Changes in Product description will be reviewed by OSC administrator and accepte
 
 [**https://opensciencedata.esa.int/products/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/collection**](https://opensciencedata.esa.int/products/supraglacial-storage-and-drainage-lake-features-mapped-by-sentinel1/collection)
 
-### **Adding multiple or single product(s) originally stored in local repository with STAC Catalogue**
+#### **Add multiple or single product(s) originally stored in local repository with STAC Catalogue**
 
 In this scenario large open-source datacube was investigated and made available to be used by open public. Steps presented in this scenario will allow to first change the location of the dataset to make them accessible to all users and create STAC Catalog filled with metadata from datacube. This will allow end users to access metadata of datacube which is accessible, downloadable and can be visualized or further processed in other locations (e.g. Jupyter Notebooks).
 
@@ -517,7 +525,7 @@ Changes in Product description will be reviewed by OSC administrator and accepte
 
 Full metadata contained in the .zarr file can also be read directly from the browser under: [https://s3.waw2-1.cloudferro.com/swift/v1/AUTH_3f7e5dd853f54cebb046a29a69f1bba6/OSCAssets/seasfire/seasfire-cube/SeasFireCube_v3.zarr/.zmetadata](https://s3.waw2-1.cloudferro.com/swift/v1/AUTH_3f7e5dd853f54cebb046a29a69f1bba6/OSCAssets/seasfire/seasfire-cube/SeasFireCube_v3.zarr/.zmetadata)
 
-### **Add multiple assets at once with GitHub**
+#### **Add multiple assets at once with GitHub**
 
 Once created the JSON files describing each single asset of larger products collection can be imported to Open Science Data Catalogue repository of metadata at once using GitHub.
 
