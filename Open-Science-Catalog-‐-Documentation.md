@@ -4,6 +4,6 @@ Welcome to the online documentation of Open Science Data Catalogue, an ESA Open 
 
 The Open Science Data Catalog documentation contains:
 
-- The [User Guide](https://github.com/EOEPCA/open-science-catalog-metadata/wiki/User-Guide) for all Open Science Data Catalogue functionalities. A starting point for the new users. 
+- The [User Guide](https://github.com/EOEPCA/open-science-catalog-metadata/wiki/User-Guide%E2%80%90v.1.0.0) for all Open Science Data Catalogue functionalities. A starting point for the new users. 
 - [Release Notes](https://github.com/EOEPCA/open-science-catalog-metadata/wiki/Release-notes-%E2%80%90-v.1.0.0)
 - [Operators Guide](https://github.com/EOEPCA/open-science-catalog-metadata/wiki/Operators-guide-%E2%80%90-v1.0.0)
