@@ -246,8 +246,10 @@ osc:type | string | Used to distinguish between types. Fixed to “product”.
 osc:project | string | The project name this product is associated with
 osc:variables | array | The names of the variables this product is comprised of
 osc:missions | array | The names of the EO Missions this product uses data of
-osc:status | string | “ongoing” or “completed”
+osc:status | string | "planned", “ongoing” or “completed”
 osc:region | string | A short title of the geographic region this product is associated with
+contacts | array | A list of contact information points. Used to describe the consortium members and technical officer of the science projects.
+themes | array | A list of theme objects
 
 ### Static Catalog Models
 The model of the static catalog is a static STAC Catalog with STAC Collections representing Themes and Variables and STAC Items representing Products and Projects.
