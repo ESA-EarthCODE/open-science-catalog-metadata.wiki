@@ -216,5 +216,76 @@ Each of those first level catalogs reference STAC Collections/Catalogs depicting
 ![image5](https://github.com/EOEPCA/open-science-catalog-metadata/assets/1109799/7574ecd3-12d5-45eb-8b94-aa861bcdb992)
 
 
+#### Products
+Each Product is represented by a STAC Collection, containing both core and extension metadata. The product's are laid out as follows:
+
+Relation type | “rel” keyword | Description
+-- | -- | --
+Website | via | The “Website” link from the original CSVs
+Access | via | The “Access” link from the original CSVs. Has the title=”Access” property.
+Documentation | via | The “Documentation” link from the original CSVs. Has the title=”Documentation” property.
+Root | root | Link to the root catalog.json
+Parent | parent | Link to the parent catalog.json
+
+The following metadata fields in the STAC Collection are present, but are not restricted to.
+
+Field name | Field type | Description
+-- | -- | --
+type | string | “Collection”
+id | string | The collections unique identifier
+title | string | A short title for display
+stac_version | string | Fixed to “1.0.0”
+stac_extensions | array | A list of used extensions. Containing at least the OSC and the scientific extension identifiers
+description | string | A longer description for the Product
+links | array | A list of link objects as described by the table
+themes | array | A list of theme objects. This is used to define the known vocabulary used for this product and will be the place where associated themes, variables and EO missions are encoded.
+created | string | An ISO 8601 datetime string depicting the time instant the product was created
+extent | object | The spatio-temporal extent of the product
+osc:type | string | Used to distinguish between types. Fixed to “product”.
+osc:project | string | The project name this product is associated with
+osc:variables | array | The names of the variables this product is comprised of
+osc:missions | array | The names of the EO Missions this product uses data of
+osc:status | string | “ongoing” or “completed”
+osc:region | string | A short title of the geographic region this product is associated with
+
+### Static Catalog Models
+The model of the static catalog is a static STAC Catalog with STAC Collections representing Themes and Variables and STAC Items representing Products and Projects.
+
+The STAC Items for Products and Projects are re-used from the Metadata Repository, only the links between Themes, Variables, Products and Projects are inserted as appropriate. The following tables show which links are added for which types:
+
+Relation type | “rel” keyword | Description
+-- | -- | --
+Website | via | The “Website” link from the original CSVs
+Access | via | The “Access” link from the original CSVs. Has the title=”Access” property.
+Documentation | via | The “Documentation” link from the original CSVs. Has the title=”Documentation” property.
+Root | root | Link to the root catalog.json
+Variable | collection | Link to the associated variable.
+Themes |   |  
+
+
+## Workflows
+### Life Cycle Management Workflow
+Requirement: ”The Catalogue shall enable Data and Metadata management from the frontend. The Catalogue shall provide means to control, review and monitor the data and the data lifecycle”
+#### Apply changes
+This workflow allows users to review a metadata record (Product, Project, Variable and Theme) and apply changes. For this purpose, the User uses the Frontend Application to query the Catalogue for the Record he wants to submit changes and uses the GUI to apply those changes. The Fronted then communicates with the Backend API and in turn creates a new git branch with the changes on the metadata repository and issues the creation of a Pull Request.
+
+![image1](https://github.com/EOEPCA/open-science-catalog-metadata/assets/1109799/23b42d76-531d-44c3-8137-6a81b7ddad7e)
+
+#### List pending submissions
+When changes are published, the User can view his pending submissions via the Frontend. They are retrieved from the Backend API which in turn queries the metadata repository.
+
+
+![image2](https://github.com/EOEPCA/open-science-catalog-metadata/assets/1109799/9067ab2c-b8e0-439b-ab3b-eeecdec016fd)
+
+#### Apply submitted changes to the OSC
+In this workflow, a data administrator takes the decision to publish a pending change submission to the actual Open Science Catalog. In order to do so, he uses either the Frontend or the GUI of the metadata repository to review the changes made in the branch. If the changes are deemed correct, the branch is merged in the main branch of the metadata repository.
+Now a continuous integration process is run that transforms the contents of the metadata repository into a STAC catalog with associated metadata files, which is subsequently published to a public HTTP server.
+Here, the Harvester component of the OSC, which runs in regular and configurable intervals, can traverse the contents of the STAC catalog and in turn forward each and every STAC collection and item file representing the Products, Projects, Variables and Themes to the registrar, which in turn will publish the records into the catalogue.
+
+![image4](https://github.com/EOEPCA/open-science-catalog-metadata/assets/1109799/15e32c48-f3ef-4cb8-a326-7cfbf1d8a0b6)
+
+
+
+
 
 
