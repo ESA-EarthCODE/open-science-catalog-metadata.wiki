@@ -162,8 +162,9 @@ End |   | extent.temporal[]
 Region |   | osc:region property
 Polygon |   | geometry
 Released |   | created property
-Theme1 - Theme6 | Theme identifiers | themes[].concepts[].id property
+Theme1 - Theme6 | Theme identifiers | osc:themes property
 EO_Missions | Semi-colon separated list of missions | osc:missions property
+Standard_Name |   | cf:parameter.name property
 
 Project fields
 
@@ -180,7 +181,7 @@ Start_Date_Project |   | extent.temporal[] property
 End_Date_Project |   | extent.temporal[] property
 TO |   | contacts[].name property
 TO_E-mail |   | contacts[].emails[].value property
-Theme1 - Theme6 | Theme identifiers | themes[].concepts[].id property
+Theme1 - Theme6 | Theme identifiers | osc:themes property
 
 Theme fields
 Field | Description | STAC representation
