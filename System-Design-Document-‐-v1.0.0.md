@@ -107,3 +107,114 @@ The scheduler does not provide any outbound interfaces.
 #### Interfaces Consumed 
 The scheduler uses a configured Redis queue to send the harvesting signals to.
 
+
+### Harvester
+#### Intro
+The main task of the harvester is to consume a web or file-based service to detect items for registration. These possible services to interface are manifold, but in terms of the Open Science Catalog, the Harvester reads from the central static catalog and walks recursively through the provided collections in order to read all leaf items.
+#### Design 
+The Harvester is 100% re-used from the EOEPCA Common Architecture, and a component of the View Server software framework (https://gitlab.eox.at/vs/harvester). The harvester is documented in the View Server Operators Guide (https://vs.pages.eox.at/documentation/operator/main/index.html).
+#### Interfaces Provided
+The Harvester does not provide any outbound interfaces in a traditional manner. It is working in a daemon mode, listening on a Redis-based task queue to listen for harvest requests.
+#### Interfaces Consumed 
+In OSC, the harvester is configured to read the `catalog.json` in order to iterate through all contained collections and items from the static catalog on https://eoepca.github.io/open-science-catalog-metadata/catalog.json 
+
+### Backend API
+#### Intro
+The Backend API allows for users of the OSC to contribute to the contents of the catalog. This is done in a controlled manner, in which contributions are passed through a review process called “Pull Request”, in which all changes can be reviewed by administrators before being applied to the catalog.
+#### Design 
+The Backend API is a web service application implemented with the [FastAPI](https://fastapi.tiangolo.com/) software framework. It is developed specifically for use within the Open Science Catalogue.
+#### Interfaces Provided
+The exposed API of the Backend API can be inspected from this Swagger API document: https://open-science-catalog-backend.develop.eoepca.org/docs 
+
+#### Interfaces Consumed
+The Backend API is interfacing with the GitHub API (https://docs.github.com/en/rest), in order to create Pull Requests and monitor their status.
+
+### User Management
+#### Intro
+The User Management components allow to specify user access mechanisms, store user data, allow users to login to the system with potentially an external identity provider, retrieve, validate and authorize requests with access tokens.
+The User Management is taken from the according EOEPCA User Management building blocks.
+#### Design 
+The design documentation of the building blocks are to be found in the according sections of the [EOEPCA online documentation](https://eoepca.github.io/#_user_management).
+
+
+## Metadata Models
+### Original Data
+These files contain the initial metadata contents of the Open Science Catalog. They are structured as tabular data in the CSV (comma separated values) format. For each of the record types one such file exists: Products.csv, Projects.csv, Variables.csv, Themes.csv, EO Missions.csv.
+
+Product fields
+
+Field | Description | STAC representation
+-- | -- | --
+ID | Numeric identifier |  
+Status | “ongoing” or “completed” | osc:status property
+Project | The project identifier | osc:project property, collection link
+Website |   | link
+Product | Name | link
+Short_Name |   | identifier
+Description |   | description property
+Access | URL | link
+Documentation | URL | link
+Version |   | version property
+DOI | Digital Object Identifier | sci:doi property and cite-as link
+Variable | Variable identifier | collection link
+Start |   | extent.temporal[]
+End |   | extent.temporal[]
+Region |   | osc:region property
+Polygon |   | geometry
+Released |   | created property
+Theme1 - Theme6 | Theme identifiers | themes[].concepts[].id property
+EO_Missions | Semi-colon separated list of missions | osc:missions property
+
+Project fields
+
+Field | Description | STAC representation
+-- | -- | --
+Project_ID | Numeric identifier |  
+Status | “ongoing” or “completed” | osc:status property
+Project_Name | Name | title property
+Short_Description |   | description property
+Website |   | link
+Eo4Society_link |   | link
+Consortium |   | contacts[].name property
+Start_Date_Project |   | extent.temporal[] property
+End_Date_Project |   | extent.temporal[] property
+TO |   | contacts[].name property
+TO_E-mail |   | contacts[].emails[].value property
+Theme1 - Theme6 | Theme identifiers | themes[].concepts[].id property
+
+Theme fields
+Field | Description | STAC representation
+-- | -- | --
+theme | Theme name | id
+description | Theme description | description
+link | Link to further resources | link
+
+Variable fields
+
+Field | Description | STAC representation
+-- | -- | --
+theme | The associated theme name | osc:theme property
+theme_description |   |  
+link | Link to further resources | link
+variable | The variable name | id
+domain | The variables domain |  
+variable description |   | description
+
+These files can be transferred by the builder to the format of the metadata repository to create its original content.
+
+### Metadata Repository Models
+The metadata repository follows a static STAC catalog scheme. The root catalog (henceforward known as root) is the entrypoint to the whole catalog.
+
+On the first level the root catalog branches into the following catalogs:
+* Products
+* Projects
+* Themes
+* Variables
+* EO-Missions
+Each of those first level catalogs reference STAC Collections/Catalogs depicting a record of their respective types.
+
+![image5](https://github.com/EOEPCA/open-science-catalog-metadata/assets/1109799/7574ecd3-12d5-45eb-8b94-aa861bcdb992)
+
+
+
+
