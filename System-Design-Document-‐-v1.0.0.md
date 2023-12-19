@@ -286,6 +286,80 @@ Here, the Harvester component of the OSC, which runs in regular and configurable
 
 
 
+# Deployment of OSC
+The dynamic components of the Open Science Catalog are deployed within a kubernetes cluster. This cluster is pre-configured and connected via the [Flux](https://fluxcd.io/) continuous integration software. It regularly adjusts the state of the cluster with the [deployment repository](https://github.com/EOEPCA/open-science-catalog-deploy), a git repository in which the configuration files are stored under version control. Any commit to that repository will trigger an adjustment within the cluster.
 
+By default, two instances of the Open Science Catalog are deployed via the same repository, one for live and one for testing. Each is a directory in the configuration repository. It is assumed that new features will be first developed on the developers environment, then transferred to the testing environment and the, finally, be released in the live environment.
 
+In kubernetes terms, next to the system internals, there are two distinct namespaces, live and testing, where all OSC components are deployed into. On the deployment repository, the environments are grouped into two directory structures.
 
+The following listing describes the directory structure of the kubernetes configuration directory in the deployment repository:
+
+```
+kubernetes/
+├── live
+│   ├── backend-api
+│   │   └── ...
+│   ├── frontend
+│   │   └── ...
+│   ├── metadata-proxy
+│   │   └── ...
+│   ├── resource-management
+│   │   └── ...
+│   ├── user-management
+│   │   └── ...
+│   └── ...
+├── testing
+│   ├── backend-api
+│   │   └── ...
+│   ├── frontend
+│   │   └── ...
+│   ├── metadata-proxy
+│   │   └── ...
+│   ├── resource-management
+│   │   └── ...
+│   ├── user-management
+│   │   └── ...
+│   └── ...
+└── system
+    └── ...
+```
+
+Each component is installed using its Helm chart, when available. In other cases, the component is deployed using the kubernetes structures, such as ingress, service, and deployment configurations.
+
+# OSC Environments
+
+Description | Domain Name | IP Address | Environment
+-- | -- | -- | --
+Home Page | opensciencedata.esa.int | 185.52.192.220 | Live
+  |   |   |  
+Home Page | https://staging.opensciencedata.esa.int/ | 185.52.192.220 | Test
+Login | https://auth.staging.opensciencedata.esa.int |   | Test
+Registration | https://auth.staging.opensciencedata.esa.int/identity/register.htm |   | Test
+  |   |   |  
+  |   |   |  
+Home Page | NA - Use Developer Machine | NA - Use Developer Machine | Dev
+
+## Internal Endpoints
+
+Endpoint | Target
+-- | --
+opensciencedata.esa.int | Live Frontend
+auth.opensciencedata.esa.int | Live User Management
+resource-catalogue.opensciencedata.esa.int | Live Dynamic Catalog
+backend-api.opensciencedata.esa.int | Live Backend API
+metadata.opensciencedata.esa.int | Live Metadata Proxy
+testing.opensciencedata.esa.int | Testing Frontend
+auth.testing.opensciencedata.esa.int | Testing User Management
+resource-catalogue.testing.opensciencedata.esa.int | Testing Dynamic Catalog
+backend-api.testing.opensciencedata.esa.int | Testing Backend API
+metadata.testing.opensciencedata.esa.int | Testing Metadata Proxy
+
+## External Endpoints
+
+Endpoint | Target
+-- | --
+github.com/EOEPCA/open-science-catalog-metadata | Live Metadata Repository
+eoepca.github.io/open-science-catalog-metadata | Live Static Catalog
+github.com/EOEPCA/open-science-catalog-metadata-staging | Testing Metadata Repository
+eoepca.github.io/open-science-catalog-metadata-staging | Live Static Catalog
