@@ -29,8 +29,6 @@ This User Guide is meant to provide explanation of the catalogue's functionaliti
 
 * [**Glossary**](#_Toc152599508)
 
-* [**User registration & login**](#_Toc152599509)
-
 * [**Browsing through page content** ](#_Toc152599510)
 
 * [**Discovering Catalog content** ](#_Toc152599511)
@@ -89,25 +87,6 @@ Adhering by design to the "FAIR" (findable, accessible, interoperable, reproduci
 **EO MISSION**: Earth Observation Satellite Missions used to generate the product.
 
 ![OSC-structure](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/8d4d4390-ec7c-40bb-9605-a02e7f33decb)
-
-
-## **User registration & login**
-Open Science Data Catalogue is a freely available portal. The website can be accessed without registration, giving users the possibility to search through catalogue and explore data coming from different projects. However, some functionalities such as: adding new items or suggesting changes and processing capabilities (to be added in the future release) are restricted to **registered users only** (data owners or/and project's investigators).
-
-Click on the button 
-![login-button](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/75fef94d-9799-43c4-820a-2ab26e5d2cd1) to connect to your account in the catalog. **Provide your username and password** to the OSC Catalog and confirm with **LOGIN**:
-
-![login-page](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/3cb576fd-dfab-46d0-8bad-6b5f8826f8d6)
-
-
-Once logged in, user should see information such name and surname (as provided in the registration) displayed at the bottom of the left-side panel in the main page.
-
-To create a new account in OSC catalog, click on _ **"Register"**_ option and provide all required details and confirm with _ **"Register"** _:
-
-![register-osc](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/86fa199e-8855-440b-9980-d0f4f17140e3)
-
-
-Once registered, proceed to **Login** page and provide your credentials to sign into your account.
 
 ## **Browsing through page content**
 
