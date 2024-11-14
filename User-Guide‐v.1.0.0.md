@@ -412,10 +412,7 @@ To create appropriately _catalog.json_ file that lists **all related items** to 
 - Update the default description and title of the catalog
 
 The final catalog.json should looks like this:
-![catalog json-image](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/a00656ed-f364-44a9-9022-fcc1e735a27a)
-NOTE: While working on Linux based environment you can make changes with ```vi catalog.json``` in terminal.
 
-Alternatively, you can copy the below catalog.json file:
 ```json
 
 {
@@ -439,6 +436,7 @@ Alternatively, you can copy the below catalog.json file:
   ]
 }
 ```
+NOTE: While working on Linux based environment you can make changes with ```vi catalog.json``` in terminal.
 
 - **Add STAC Items to a common  _**catalog.json** _ **by applying** _ **'stac add'** _ **command**
 ```bash
