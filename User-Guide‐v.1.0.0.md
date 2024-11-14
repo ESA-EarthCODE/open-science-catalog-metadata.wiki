@@ -374,7 +374,7 @@ In this case assets are stored in open-access repository:
 **Therefore, no preliminary steps are required related to data relocation from this source repository.**
 The preparation of the dataset must consist first of assessing the exact full path to original repository for each granule. In this case the list of products is loaded and save in standard text file:
 ```bash
-curl -s "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" \> zenodo\_page.html grep -o '\<a class="filename" [^\>]\*href="[^"]\*"[^\>]\*\>' zenodo\_page.html | awk -F 'href="' '{print $2}' | awk -F '"' '{print $1}' \> tiff\_links.txt
+curl -sL "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" | grep -oP '<a href="\K([^"]+\.tif)' > tiff_links.txt ; sed -i 's|^|https://zenodo.org|' tiff_links.txt
 ```
 * In case of a long list of files to be converted at once it is advised to split the list of links for each granule into smaller list. It has been confirmed that up to 10 files can be written to JSON format at once using the tool proposed.
 
@@ -390,7 +390,7 @@ curl -s "https://zenodo.org/record/7568049#.ZDbG4nbP1aQ" \> zenodo\_page.html gr
 In this scenario a 2D raster datasets are used and the STAC catalog is created with open-source _tool 'stac create-item'_ (i). In case of multiple items to be converted at once, a for loop is created to create stac item .json file for each granule by accessing separate item in a loop:
 
 ```bash
-for line in $(cat tiff_links.txt); do filename=$(basename "$line"); filename="${filename%%.tif?download=1}"; item_json="item_files/item_$line_number.json"; stac create-item "$line" | tee -a "$item_json"; ((line_number++)); done < "tiff_links.txt"
+mkdir item_files ; for line in $(cat tiff_links.txt); do item_json="item_files/item_$line_number.json"; echo $line ; stac create-item "$line" | tee "$item_json"; sleep 3; ((line_number++)); done < "tiff_links.txt"
 ```
 
 ** Note: once files are created, you can access the metadata by opening and reading single item.json file with cat item.json
@@ -415,9 +415,34 @@ The final catalog.json should looks like this:
 ![catalog json-image](https://github.com/EOEPCA/open-science-catalog-metadata/assets/120453810/a00656ed-f364-44a9-9022-fcc1e735a27a)
 NOTE: While working on Linux based environment you can make changes with ```vi catalog.json``` in terminal.
 
+Alternatively, you can copy the below catalog.json file:
+```json
+
+{
+  "type": "Catalog",
+  "id": "examples",
+  "title": "Example catalog",
+  "stac_version": "1.0.0",
+  "description": "This catalog is a simple demonstration of an example catalog that is used to organize STAC Items",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://raw.githubusercontent.com/radiantearth/stac-spec/v1.1.0/examples/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json",
+      "title": "Example catalog"
+    }
+  ]
+}
+```
+
 - **Add STAC Items to a common  _**catalog.json** _ **by applying** _ **'stac add'** _ **command**
 ```bash
-for item_file in item_*.json; do stac add "$item_file" catalog.json
+for item_file in item_files/item_*.json; do stac add "$item_file" catalog.json; done;
 ```
 - **Export the catalog structure** _ **`stac copy`** _
 
