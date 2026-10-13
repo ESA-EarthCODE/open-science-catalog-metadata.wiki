@@ -1,3 +1,5 @@
+# This page is DEPRECATED
+
 # Open Science Catalog
 # Release Notes - v1.0.0
 
