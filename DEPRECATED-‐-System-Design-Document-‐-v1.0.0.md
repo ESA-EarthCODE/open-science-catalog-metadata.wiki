@@ -1,3 +1,5 @@
+# This page is DEPRECATED
+
 # Introduction 
 The Open Science Catalogue is one of the elements contributing to an Open Science framework and infrastructure, with the scope to enhance the discoverability and use of products, data and knowledge resulting from Scientific Earth Observation exploitation studies.
 
