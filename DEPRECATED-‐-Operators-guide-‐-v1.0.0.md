@@ -1,3 +1,5 @@
+# This page is DEPRECATED
+
 # Open Science Catalog 
 ## Operators Guide - v1.0.0
 
