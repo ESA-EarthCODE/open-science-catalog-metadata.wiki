@@ -1,3 +1,5 @@
+# This page is DEPRECATED
+
 # Open Science Data Catalogue - User Guide 
 ## Introduction
 This document describes and explains the functionality of the web-based interface that contributes to ESA EO Open Science framework: **Open Science Data Catalogue**. Proposed catalog is a publicly available platform that stores geoscience products, datasets and resources developed in the frame of scientific research projects funded by ESA EO (Earth Observation). Products vary in geographical and temporal extent, production methodology, validation, and quality.
